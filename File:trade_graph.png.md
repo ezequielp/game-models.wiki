@@ -1,0 +1,1 @@
+![](https://github.com/ezequielp/game-models/blob/master/prototypes/trade_graph.png?raw=true)
