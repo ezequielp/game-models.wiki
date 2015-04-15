@@ -1,3 +1,4 @@
+=== Emission probability ===
 The probability of emission of the edge leaving node <math>i</math> and arriving at node <math>j</math> is calculated using the 
 softmax function:
 
