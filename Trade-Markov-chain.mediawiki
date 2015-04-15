@@ -1,6 +1,12 @@
-The probability of emission of the edge leaving node <math>i</math> is calculated using the 
+The probability of emission of the edge leaving node <math>i</math> and arriving at node <math>j</math> is calculated using the 
 softmax function:
 
-<math>\sigma(v)_j = \frac{e^{v_j}}{\sum_{k=1}^K e^{\mathbf{z}_k}}</math>
+<math>\sigma(v)_{ij} = \frac{e^{v_{ij}}}{\sum_{k=1}^K e^{v_{ik}}}</math>
 
 Where <math>k</math> runs over all the neighbors of node <math>i</math>.
+
+The argument <math>v_{ij}</math> of the softmax function is calculated using attributes of the node and attributes of the edges. If we store the node attributes in a row matrix
+
+<math>A_i = \left[ \begin{smallmatrix}a_{i1}, a_{i2}, \ldots \end{smallmatrix} \right]</math>
+
+
