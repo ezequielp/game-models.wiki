@@ -1,2 +1,3 @@
 Welcome to the game-models wiki!
+
 <math>\sigma(\mathbf{z})_j = \frac{e^{\mathbf{z}_j}}{\sum_{k=1}^K e^{\mathbf{z}_k}}</math> &nbsp;&nbsp; for ''j''=1,...,''K''.
