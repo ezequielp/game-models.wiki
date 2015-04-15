@@ -12,7 +12,7 @@ The argument <math>v_{ij}</math> of the softmax function is calculated using att
 
 === Example ===
 
-[https://github.com/ezequielp/game-models/raw/master/prototypes/trade_graph.png]
+![](https://github.com/ezequielp/game-models/raw/master/prototypes/trade_graph.png)
 
 A node represents a town. The town is characterized with the node attributes ''altruism'', ''greed'', ''guts''. Which represents its behavior against the edge attributes ''stock difference'', ''potential gain'' and ''danger''. Additionally, the edge has ''length'' which can be weighted by a node attribute ''mobility'' or simply by 1. 
 
