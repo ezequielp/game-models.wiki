@@ -11,6 +11,7 @@ The argument <math>v_{ij}</math> of the softmax function is calculated using att
 <math>v_{ij} = A_i^T w_j</math>
 
 === Example ===
+[[File:trade_graph.png]]
 A node represents a town. The town is characterized with the node attributes ''altruism'', ''greed'', ''guts''. Which represents its behavior against the edge attributes ''stock difference'', ''potential gain'' and ''danger''. Additionally, the edge has ''length'' which can be weighted by a node attribute ''mobility'' or simply by 1. 
 
 The values of the node attributes are arbitrary and are used to scale the different contributions of the edge attributes. The edges attributes could be calculated in the following way:
@@ -30,4 +31,4 @@ If <math>g(x)_i</math> represents the value of the good <math>x</math> in city <
 is the potential gain in trading with neighboring cities. The sum in the denominator covers all the cities, so it is the total perceived value of the given good.
 
 ==== Danger ====
-Is calculated form events in the simulation. Could be the total number of deaths/robberies normalized by the total number of trades over the given edge.
+Is calculated from events in the simulation. Could be the total number of deaths/robberies normalized by the total number of trades over the given edge.
