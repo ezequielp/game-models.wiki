@@ -16,6 +16,7 @@ The argument <math>v_{ij}</math> of the softmax function is calculated using att
 
 A node represents a town. The town is characterized with the node attributes ''altruism'', ''greed'', ''guts''. Which represents its behavior against the edge attributes ''stock difference'', ''potential gain'' and ''danger''. Additionally, the edge has ''length'' which can be weighted by a node attribute ''mobility'' or simply by 1. 
 
+[https://github.com/ezequielp/game-models/blob/master/prototypes/s_barabsi_economy.py This script] shows an example of this idea.
 The values of the node attributes are arbitrary and are used to scale the different contributions of the edge attributes. The edges attributes could be calculated in the following way:
 
 ==== Stock difference ====
