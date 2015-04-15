@@ -1,0 +1,6 @@
+The probability of emission of the edge leaving node <math>i</math> is calculated using the 
+softmax function:
+
+<math>\sigma(v)_j = \frac{e^{v_j}}{\sum_{k=1}^K e^{\mathbf{z}_k}}</math>
+
+Where <math>k</math> runs over all the neighbors of node <math>i</math>.
