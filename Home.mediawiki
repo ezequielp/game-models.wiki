@@ -1,0 +1,2 @@
+Welcome to the game-models wiki!
+<math>\alpha^2+\beta^2=1</math>
