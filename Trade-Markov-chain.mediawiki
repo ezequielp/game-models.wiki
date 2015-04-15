@@ -5,8 +5,8 @@ softmax function:
 
 Where <math>k</math> runs over all the neighbors of node <math>i</math>.
 
-The argument <math>v_{ij}</math> of the softmax function is calculated using attributes of the node and attributes of the edges. If we store the node attributes in a row matrix
+The argument <math>v_{ij}</math> of the softmax function is calculated using attributes of the node and attributes of the edges. If we store the relevant node attributes in a column matrix <math>A_i</math> and the relevant edge attributes in a row matrix <math>w_j</math>, then:
 
-<math>A_i = \left( \begin{smallmatrix}a_{i1}, a_{i2}, \ldots \end{smallmatrix} \right)</math>
+<math>v_{ij} = A_i w_j</math>
 
 
