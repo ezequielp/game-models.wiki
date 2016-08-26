@@ -2,7 +2,7 @@
 The probability of emission of the edge leaving node <math>i</math> and arriving at node <math>j</math> is calculated using the 
 softmax function:
 
-
+![](http://mathurl.com/jnwsewn)
 [[http://mathurl.com/jnwsewn]]
 <math>\sigma(v)_{ij} = \frac{e^{v_{ij}}}{\sum_{k=1}^K e^{v_{ik}}}</math>
 
