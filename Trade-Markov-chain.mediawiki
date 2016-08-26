@@ -1,16 +1,14 @@
 === Emission probability ===
-The probability of emission of the edge leaving node <math>i</math> and arriving at node <math>j</math> is calculated using the 
+The probability of emission of the edge leaving node ''i'' and arriving at node ''j'' is calculated using the 
 softmax function:
 
 [[http://mathurl.com/jnwsewn.png]]
 
-<math>\sigma(v)_{ij} = \frac{e^{v_{ij}}}{\sum_{k=1}^K e^{v_{ik}}}</math>
+Where ''k'' runs over all the neighbors of node ''i''.
 
-Where <math>k</math> runs over all the neighbors of node <math>i</math>.
+The argument [[http://mathurl.com/jts6rr3.png]] of the softmax function is calculated using attributes of the node and attributes of the edges. If we store the relevant node attributes in a column matrix [[http://mathurl.com/pu78my7.png]] and the relevant edge attributes in a column matrix [[http://mathurl.com/z9yafuo.png]], then:
 
-The argument <math>v_{ij}</math> of the softmax function is calculated using attributes of the node and attributes of the edges. If we store the relevant node attributes in a column matrix <math>A_i</math> and the relevant edge attributes in a column matrix <math>w_j</math>, then:
-
-<math>v_{ij} = A_i^T w_j</math>
+[[http://mathurl.com/zl7kz6h.png]]
 
 === Example ===
 
@@ -38,3 +36,8 @@ is the potential gain in trading with neighboring cities. The sum in the denomin
 
 ==== Danger ====
 Is calculated from events in the simulation. Could be the total number of deaths/robberies normalized by the total number of trades over the given edge.
+
+=== Latex Formulas ===
+This section stores the latex source for the formulas embedded above, just in case [http://mathurl.com/ MathURL.com] goes belly up
+* <math>\sigma(v)_{ij} = \frac{e^{v_{ij}}}{\sum_{k=1}^K e^{v_{ik}}}</math>
+* <math>v_{ij} = A_i^T w_j</math>
