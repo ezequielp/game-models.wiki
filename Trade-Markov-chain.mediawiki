@@ -2,7 +2,7 @@
 The probability of emission of the edge leaving node <math>i</math> and arriving at node <math>j</math> is calculated using the 
 softmax function:
 
-*\sigma(v)_{ij} = \frac{e^{v_{ij}}}{\sum_{k=1}^K e^{v_{ik}}}*
+_\sigma(v)_{ij} = \frac{e^{v_{ij}}}{\sum_{k=1}^K e^{v_{ik}}}^_
 
 Where <math>k</math> runs over all the neighbors of node <math>i</math>.
 
