@@ -1,3 +1,4 @@
+> Note: to correctly render math you will need a [chrome extension](https://chrome.google.com/webstore/detail/github-with-mathjax/ioemnmodlmafdkllaclgeombjnmnbima)
 The aim of this article is to brainstorm possible models for the formation of trade routes between markets. As with the rest of this project, the aim is not to provide scientifically correct models but to provide models that yield interesting qualitative behaviours.
 
 # Introduction
