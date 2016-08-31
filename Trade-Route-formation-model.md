@@ -25,8 +25,7 @@ Here, j is value between 1 and the total number of traders on the route I. k is 
 We have, then $I\timesK + 1$ parameters on this model. But we don't know the value of any of those. We need to think about the production chain if we want to obtain values for $PC_i_j$ (e.g. to find out the cost of rising a sheep we need to know how much did the farmer had to spend in terms of food and personal expenses to raise the sheep). We also need to think about the production chain the good is an element of if we want to figure out RVik (e.g. how much money will the butcher get from killing and selling each sheep on his shop). Furthermore, we need to calculate the trading cost TCi of the route (e.g. a cost depending on the time wasted traveling on that road, an average cost of goods lost on that road due to burglars and other possible problems that you could encounter on that road).
 
 For this model we'll asume TCi to be:
-
-$$TC_i(l, d) = C*l + D*d$$
+$$TC_i(l, d) = C\cdot l + D\cdot d$$
 
 That is, $TC_i$ is only a function of two parameters of the road: the length of the road l and the danger of the road d. C and D are constants for all the roads.
 
