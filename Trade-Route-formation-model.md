@@ -12,14 +12,14 @@ We need to define models for both trade route formations as well as models to es
 
 ## First Model - routes are established to maximize profit of zero intelligence agents
 
-If a good has a production cost PC on town A an a transportation cost TC through a possible route A->B, then the total cost of selling that good on town B would be PC + TC. 
+If a good has a production cost PC on town A an a transportation cost TC through a possible route $A\to B$, then the total cost of selling that good on town B would be PC + TC. 
 
 We can think that upon reaching town B, agents become Zero Intelligence (ZI) Constrained agents as defined in [(Gode, Sunder 1993)](http://www2.econ.iastate.edu/tesfatsi/Gode%20and%20Sunder-JPE.pdf) and engage into a random double auction with the constraint of asking above cost and below an general price. On the other side of the auction, we will encounter interested agents with their own internal value for the good, that will randomly bid between 0 and their own redemption value (RV, the value they can get from subsequently selling the good). In this model, a trade will happen when a bid price is above an ask price. Within this model, the market efficience (i.e. total profit divided by maximum possible profit) becomes comparable to that of human traders. Also, the equilibrium price is collectivelly found during the trading session. However, as these are ZI traders, the equilibrium price is forgotten on the next session.
 
-We have, then, a model with the following paremeters for a tradable good i and route A->B:
+We have, then, a model with the following paremeters for a tradable good i and route $A\to B$:
 
 + $PC_{ij}$: Production cost of good i for trader j. This is how much does it cost to trader j to get the good.
-+ $TC_i$: Trading cost of good i on route A->B, which we will assume to be the same for all traders using the route.
++ $TC_i$: Trading cost of good i on route $A\to B$, which we will assume to be the same for all traders using the route.
 + $RV_{ik}$: The redemption value of good i for buyer j. This is for how much will the buyer sell the good if he aquired it.
 
 Here, j is value between 1 and the total number of traders on the route I. k is a value between 1 and the total number of buyers K. i is not really a parameter of the model if you are only considering a specific good, as each good price formation is assumed to be independent on the other.
