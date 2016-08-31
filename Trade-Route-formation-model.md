@@ -42,7 +42,7 @@ Each trader will have a private cost or a private redemption value that will be 
 For each market A we consider its k neighbours and the market itself (as the route $A\to A$ is a 0 cost route), divide the sellers into k+1 random groups of equal size and assign those sellers to the neighboring markets. We proceed to do the same with all the sellers on all the markets.
 
 Finally, you can run as many simulations as markets. Each simulation will run double auctions between the sellers from each neighbour market and a fraction of the sellers from other markets on the bid side, and the buyers on the target town on the ask side. We can repeat the auctions, each time with random bids and asks, removing markets and sellers that trade succesfully. We can then use some heuristic to extract the rate of trade on road $A\to B$, taking into consideration that we want the sum of all $A\to X$ to be 1. One posibility is for each A, wait until one of the roads sold all its goods. At that moment, the remaining of the roads will have sold less than 100%, which means you can define the flow rate on each road to be:
-$$f(A\to B) = \frac{sold(A\to B)}{\sum_X sold(A\to X)$$
+$$\operatorname{f}(A\to B) = \frac{\operatorname{sold}(A\to B)}{\sum_{\substack{X=2}} \operatorname{sold} (A\to X)}$$
 
 Those values can be used on a Markov Model to simulate the actual flow of goods.
 
@@ -52,7 +52,7 @@ Note that these double auctions are not meant to signify actual trades but are p
 
 Before doing the auctions, we can right away remove every seller whose internal costs is above the maximum redemption value on that town, as those sellers will never produce a transaction. Likewise, we can remove all buyers whose redemption value is below the minimum cost. From there, we can deduce which routes will be disabled without running any simulation. 
 
-As the internal costs depend on the road length, we can see right away that this model does not need a k-nearest neighbour restriction as that restriction will come naturally as long as the length cost factor C is chosen apropriately. In particular, there won't be any active road of length L for good i such that $C\cdot L > max_j(RV_ij)$
+As the internal costs depend on the road length, we can see right away that this model does not need a k-nearest neighbour restriction as that restriction will come naturally as long as the length cost factor C is chosen apropriately. In particular, there won't be any active road of length L for good i such that $C\cdot L > \operatorname{max_j}(RV_ij)$
 
 Likewise, if one were to plug in a model for the danger D, you could simulate the impact of outside factors like robbers, systematicly bad weather, dragon invation, etc in the price levels.
 
