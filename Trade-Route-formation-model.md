@@ -2,7 +2,7 @@ The aim of this article is to brainstorm possible models for the formation of tr
 
 # Introduction
 
-We define a route between two markets A and B as a link A->B that is used to trade certain good ti from A to B. For the purpose of this article a market is just a place that is used to store a number of goods t1...tn.
+We define a route between two markets A and B as a link $A\to B$ that is used to trade certain good ti from A to B. For the purpose of this article a market is just a place that is used to store a number of goods t1...tn.
 
 In a game, for example, the route could be a physical path that is usually used by shepherds to take sheeps from a village that has a pasture to a miners town on a nearby mountain. The existence of that route does not imply that the same route will be used to trade gold (e.g. the path could be a steep pass through the mountain that is not suitable to transport cargo). In that example, the markets would be the village and the town; sheep and gold would be tradeable goods and the route would be the path that is used to trade sheep. As explained, there is no route between the village and the town for the good "gold".
 
@@ -16,13 +16,13 @@ We can think that upon reaching town B, agents become Zero Intelligence (ZI) Con
 
 We have, then, a model with the following paremeters for a tradable good i and route A->B:
 
-+ PCij: Production cost of good i for trader j. This is how much does it cost to trader j to get the good.
-+ TCi: Trading cost of good i on route A->B, which we will assume to be the same for all traders using the route.
-+ RVik: The redemption value of good i for buyer j. This is for how much will the buyer sell the good if he aquired it.
++ PC_{ij}: Production cost of good i for trader j. This is how much does it cost to trader j to get the good.
++ TC_i: Trading cost of good i on route A->B, which we will assume to be the same for all traders using the route.
++ RV_{ik}: The redemption value of good i for buyer j. This is for how much will the buyer sell the good if he aquired it.
 
 Here, j is value between 1 and the total number of traders on the route I. k is a value between 1 and the total number of buyers K. i is not really a parameter of the model if you are only considering a specific good, as each good price formation is assumed to be independent on the other.
 
-We have, then $I\timesK + 1$ parameters on this model. But we don't know the value of any of those. We need to think about the production chain if we want to obtain values for $PC_i_j$ (e.g. to find out the cost of rising a sheep we need to know how much did the farmer had to spend in terms of food and personal expenses to raise the sheep). We also need to think about the production chain the good is an element of if we want to figure out RVik (e.g. how much money will the butcher get from killing and selling each sheep on his shop). Furthermore, we need to calculate the trading cost TCi of the route (e.g. a cost depending on the time wasted traveling on that road, an average cost of goods lost on that road due to burglars and other possible problems that you could encounter on that road).
+We have, then $I\cdot K + 1$ parameters on this model. But we don't know the value of any of those. We need to think about the production chain if we want to obtain values for $PC_i_j$ (e.g. to find out the cost of rising a sheep we need to know how much did the farmer had to spend in terms of food and personal expenses to raise the sheep). We also need to think about the production chain the good is an element of if we want to figure out RVik (e.g. how much money will the butcher get from killing and selling each sheep on his shop). Furthermore, we need to calculate the trading cost TCi of the route (e.g. a cost depending on the time wasted traveling on that road, an average cost of goods lost on that road due to burglars and other possible problems that you could encounter on that road).
 
 For this model we'll asume TCi to be:
 $$TC_i(l, d) = C\cdot l + D\cdot d$$
@@ -37,11 +37,11 @@ The algorithm we will implement needs to consider every pair of k-nearest neighb
 
 Each trader will have a private cost or a private redemption value that will be added to the good's minimum cost and minimum selling price. 
 
-For each market A we consider its k neighbours and the market itself (as the route A->A is a 0 cost route), divide the sellers into k+1 random groups of equal size and assign those sellers to the neighboring markets. We proceed to do the same with all the sellers on all the markets.
+For each market A we consider its k neighbours and the market itself (as the route $A\to A$ is a 0 cost route), divide the sellers into k+1 random groups of equal size and assign those sellers to the neighboring markets. We proceed to do the same with all the sellers on all the markets.
 
-Finally, you can run as many simulations as markets. Each simulation will run double auctions between the sellers from each neighbour market and a fraction of the sellers from other markets on the bid side, and the buyers on the target town on the ask side. We can repeat the auctions, each time with random bids and asks, removing markets and sellers that trade succesfully. We can then use some heuristic to extract the rate of trade on road A->B, taking into consideration that we want the sum of all A->X to be 1. One posibility is for each A, wait until one of the roads sold all its goods. At that moment, the remaining of the roads will have sold less than 100%%, which means you can define the flow rate on each road to be:
+Finally, you can run as many simulations as markets. Each simulation will run double auctions between the sellers from each neighbour market and a fraction of the sellers from other markets on the bid side, and the buyers on the target town on the ask side. We can repeat the auctions, each time with random bids and asks, removing markets and sellers that trade succesfully. We can then use some heuristic to extract the rate of trade on road A->B, taking into consideration that we want the sum of all $A\to X$ to be 1. One posibility is for each A, wait until one of the roads sold all its goods. At that moment, the remaining of the roads will have sold less than 100%%, which means you can define the flow rate on each road to be:
 
-$$f(A->B) = \frac{sold(A->B)}{\sum_X sold(A->X)$$
+$$f(A\to B) = \frac{sold(A\to B)}{\sum_X sold(A\to X)$$
 
 Those values can be used on a Markov Model to simulate the actual flow of goods.
 
