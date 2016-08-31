@@ -2,7 +2,7 @@ The aim of this article is to brainstorm possible models for the formation of tr
 
 # Introduction
 
-We define a route between two markets A and B as a link $A\to B$ that is used to trade certain good ti from A to B. For the purpose of this article a market is just a place that is used to store a number of goods t1...tn.
+We define a route between two markets A and B as a link $A\to B$ that is used to trade certain good ti from A to B. For the purpose of this article a market is just a place that is used to store a number of goods $t_1\ldots t_n$.
 
 In a game, for example, the route could be a physical path that is usually used by shepherds to take sheeps from a village that has a pasture to a miners town on a nearby mountain. The existence of that route does not imply that the same route will be used to trade gold (e.g. the path could be a steep pass through the mountain that is not suitable to transport cargo). In that example, the markets would be the village and the town; sheep and gold would be tradeable goods and the route would be the path that is used to trade sheep. As explained, there is no route between the village and the town for the good "gold".
 
