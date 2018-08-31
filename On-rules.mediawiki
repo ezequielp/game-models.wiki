@@ -64,7 +64,7 @@ un jugador es alguien que propone nuevos estados del juego y vos suas las reglas
 una regla son dos cosas: un filtro (predicado), y un cambio del estado del juego
 usemos Rbool para la 1r y R para la segunda
 
-=== Non atomic modifications ==
+=== Non atomic modifications ===
 que pasa si S' = R(R(S, input1),input2).. cual es la respuesta de Rbool?
 cunaod pregunas Rbool(S, S')
 (esto es un path search, btw)
