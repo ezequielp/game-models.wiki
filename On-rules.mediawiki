@@ -1,8 +1,8 @@
 The following page summarizes a discussion on the algorithmic formalization of game rules (e.g. tabletop games)
 
-## Concepts
+== Concepts ==
 
-'''Game state''': The game state is an element of <math>\mathbb{Z}^n</math> that includes all the elements of the game, i.e. token positions, cards decks, dice, active players, etc.
+'''Game state''': The game state is an element of <math>Z^n</math> that includes all the elements of the game, i.e. token positions, cards decks, dice, active players, etc.
 
 '''Game dynamics''': The state is updated with a function that takes a modification of the current state, that is
 
