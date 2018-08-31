@@ -2,291 +2,70 @@ The following page summarizes a discussion on the algorithmic formalization of g
 
 == Concepts ==
 
-'''Game state''': The game state is an element of <math>Z^n</math> that includes all the elements of the game, i.e. token positions, cards decks, dice, active players, etc.
+=== Game state ===
+The game state is an element of <math>Z^n</math> that includes all the elements of the game, i.e. token positions, cards decks, dice, active players, etc.
 
-'''Game dynamics''': The state is updated with a function that takes a modification of the current state, that is
+=== Moves ===
+los movimientos validos, son los movimientos que, dado un estado S, cumplen las reglas
 
-.. math::
+solo permitis movimientos "atomicos"
 
-    S_{i+1} = \mathcal{F}(S_i, m_i) \\
-    S_{i+1}, S_i, m_i \in \mathbb{Z}^n
+=== Game dynamics ===
+The state is updated with a function that takes a modification of the current state, that is
 
+<math>
+    S_{i+1} = F(S_i, m_i)
+</math>
 
-Tendrás tiempo este finde para charlar sobre "reglas". Que son? Funciones de Z^n → {0,1}? Funciones de Z^n → Z^n? Objetos? (el estado del juego esta incluido en Z^n)
-yo abstraigo el juego comom un sistema dinamico en el estado del juego. Es decir necesito una muy buena definicion del estado S \in Z^n
-y despues avanzar el juego es
-S_new = update (S_current, u_current)
-donde u_curret son las acciones de los jugadores
-pero bueno, lo charlamos cunaod nos juntamos
-(online)
-bueno, pero ahi estás forzando el problema a una abstraccion
-en realidad pensado asi ni siquiera entran las reglas
-el estado lo avanzas con la accion del jugador
-las reglas solo entran en que las unicas acciones validas son las que respetan las reglas
-si las reglas entran ahi
-porque el update no dice como u afecta a S
-esas son las reglas...o podrina ser, si las vemos como una funcion
-depende... pensá en ajedres
-el estado es el tablero con las piezas
-tambine prodica ser que u es filtrado porla reglas antes de pasar la update
-en gral
-y las acciones son cualquier movimiento de piezas
-cualquiear
-cualquiera
-S_new = D(S_current) "+" R(users_input)
-depende,no confundas los "deseos" dle user con el input üara update
-si quiero, puedo confundirlos
-es que de eso depende lo que definas como regla
-y esa es la discussion
-las dos alternativas son validas
-pero hay que ver como representas el sistema
-la regla puede transformar "inteciones" de user, o puede ser simplement algo que las filtra, tomando el ajedrez:
-user: mover peon 6 lugares para adelante.
-rule (interpretation filtro): R(user) = False
-si, hay que ver todo
-yo digo que hay dos partes en un juego
-Uno d elos puntos claves es que la reglas se puedne usar para:
+<math>
+    S_{i+1}, S_i, m_i \in Z^n
+</math>
+
+== Rule ==
+=== Conceptual definition ===
+Cambios del estado del juego que son validos o invalidos
+
+una regla es una descripción de qué está permitido o no dentro del juego
+
+las reglas son afirmaciones verdaderas sobre los movimientos, sobre el estado y sobre los jugadores
+
+=== Formal definition ===
+Z^n --> {0,1} (regla como predicado o filtro)
+o puede ser regla: Z^n --> Z^n (regla como accion)
+
+por ejemplo un celluar automata tomma la segunda deficion
+
+todas las reglas se pueden traducir a un movimiento?
+
+reglas positivas se mapean a movimientos, reglas negativas a movimeintos nulos
+
+definamos m0 tal que S = F(S, m0)
+
+Dado cualquier movimiento m las reglas dan el movimiento valido mv = R(m), mv incluye m0
+todo moviemienot ilegal hace mv = m0
+
+m = m if Rbool(S,m) else m0
+eso es mv = R(m)
+ahora la dinamica es S' = F(S, R(m))
+
+punto es fundamental, Rbool evalue cambios atomicos
+Rbool(S, m) --> F si m no es un cambio estipulado en una regla. Alternativa y equivalentemente, Rbool(S, S') --> F si S' no se obtiene de S al applicar alguna de las reglas
+
+=== Uses of rules ===
+
 - eliminar invalid inputs (ejemplo, tipo filtro)
 - calcular las modificacines del estado del juego
 - generar futuros estados del juego validos
-una es la mecanica y otra es las reglas (no se si los nombres son estandard o usados)
-una regla es algo que podes hacer o no, situaciones que cambian el scoring, etc
-una mecanica, en cambio, es cómo se altera el estado 
-estan relacionadas las dos cosas
-"moves un peon dentro del tablero, lo sacas"
-si, claro
-pero no son lo mismo conceptualmente
-no necesariamente
-y fijate que tu defincion de regla es tipo filtor, pero en el analisis de game theory no es lo usual. No digo que una sea mejor que la otra
-no se nada de game theory jaja
-los movimientos "validos" son un set del estado actual
-la fomralizacion es que las reglas son funcione que cambina el estado del juego, como en sistemas dynamicos
-ok
-entonces cual es la pregunta?
-es decir, deltaS = regla (S_actual, input), suponiendo que S_new = S_actual + deltaS
-es una discussion mas que una preguna, o bueno, la pregunta seria que abstraciones paracen mas utiles y si es necesario epnsar en reglas y algo mas....
-hay que ver a que se refiere en ese contexto una regla
-para mi una regla es otra cosa
-de hecho, una regla puede ser por la negativa
-me interesa mas pensar en "a que nos referimso con regla" nosotros
-"no podes hacer eso"
-si, eso es tipo filtro
-como actualizas un estado con "no podes mover el peon dos para adelante" 
-claro, una funcion que va de una modificacion del estado actual o un estado hipotetico a una booleano
-regla: Z^N --> {0,1}
-ponele entonces que las reglas son solo cosas que actualizan el estado
-ok
-son básicamente las acciones posibles
-no hay distincion, no?
-(lo estoy pensando menos matematicamente y mas algoritmicamente)
-si, no hay discusion, conceptualmente, regla: "cambios del estado del juego que son validos o invalidos"
-invalidos tambien?
-ah no
-perdon, lei mal
-y no se mas alla de eso qué faltaría
-la interpretacion algoritmica, como te decia, esto se puede leer como: regla: Z^n --> {0,1} (regla como predicado o filtro); o puede ser regla: Z^n --> Z^n
-(regla como accion)
-claro... hay dos formas de pensarlo en terminos de un programa
-funcional y logica
-por ejemplo un celluar automata tomma la segunda deficion
-(dos formas porque no quiero ponerme a pensar una versión object oriented jaja)
-si, esta bine, no necesitamos OOP
-la funcional es S' = F(S, R)
-ok, donde R recibe los inputs dle user?
-si, no se la abstracción correcta en terminos de functional programming, pero mas alla de eso si... R es la secuencia de "reglas" elegidas por el usuario
-S' = F(S, R(user_intention))
-ok
-desde el punto de vista de complejidad, aca podes enfrentarte contra NPhard...
-cual es el problema?
-digamos, no estamos resolviendo nada
-solamente planteando como avanza el estado
-no hay nada que "resolver"
-no estamos buscando R
-que calcular lso cambios del estado dada una regla puede ser NP, mientras que chequear si el un cambio dado es valido es solo P
-cambiar el estado no veo que sea complicado
-pero no se
-los juegos que se me ocurren es algo directo
-como transofrmas R(user_intention) a un cambio del estdo?
-quiza estamos hablando de cosas distintas
-si el estado es la lista de piezas con sus posiciones (en el ajedrez)
-R es el movimiento que elije el jugador
-(aunque veo que hay algunos problemas)
-ok, enotnces usar_intention en ese caso seria un indeice a la regla que se quiere ejcutar y el id de l apieza sobre la cual se quiere aplicar esa regla
-algo asi como user_intention ={"mvoer peon", "peon3"}
-claro, hay una notacion para eso incluso
-si, en el caso del ajedrez
-claro
-pero sigamos en ajedrez para asegurarnos de que estamos hablando de lo mismo
-podemos pensar que el jugador elije una de las reglas "posibles" por ejemplo
-entonces ahi no hay movimientos ilegales
-si, en ese caso no hay claculo involucrado
-bueno, el calculo sería "cuales son posibles"
-es casi lo mismo
-pero si elegis de un set de reglas esas son las posibles
-bueno, pero las reglas en ese sentido van variando todo el tiempo
-o no
-en realidad no
-mas dificil es cuando el suario intorduce una intencion, no una accion valida
-(ahora internamente hice un cambio de abstraccion a "logica")
-por ejemplo R("mover peon5 3 lugares para adelante")
-claro, pero en si es un poco romper el 4th wall del juego
-cual es el 4th wall?
-en el sentido de que tenes que empezar a pensar que el jugador existe fuera del juego y puede "intentar" cosas ilegales
-o simpeletne que un jugador es alguien que propone nuevos estados del juego
-y vos suas las reglas para decirle, si, no
-okk
-ok
-desde el unto de vista de interface, esto ultimo es o mas sencillo
-una forma sería pensarlo como dos cosas separadas
-un sistema que dada una intencion y un set de reglas dice "es valido o no"
-y el otro sistema donde entran solo reglas validas
-digo, para desacoplarlo
-esto es una arquitectura, ahi nos vamos de lo que sería un modelo matematico cerradito que considere ambas cosas en un solo lugar
-pero esta bien, no hay drama
-enotces hay dos "views" de una regla
-la regla se usa para dos cosas, si
-hay un arbitro que dice "si/no"
-o una regla son dos cosas: un filtro (predicado), y un cambio del estado del juego
-ok, usemos Rbool para la 1r y R para la segunda
+
+"user intention" en ese caso seria un indice de la regla que se quiere ejecutar y los argumentsoque lka regla necesita, e.g. el id de la pieza sobre la cual se quiere aplicar esa regla
+
+un jugador es alguien que propone nuevos estados del juego y vos suas las reglas para decirle, si, no
+
+una regla son dos cosas: un filtro (predicado), y un cambio del estado del juego
+usemos Rbool para la 1r y R para la segunda
+
+=== Non atomic modifications ==
 que pasa si S' = R(R(S, input1),input2).. cual es la respuesta de Rbool?
 cunaod pregunas Rbool(S, S')
 (esto es un path search, btw)
 Rbool(S, S') debria ser True, si existe una sequnecia de reglas que llevan S a S'
-o no?
-estoy  leyendo
-no llego a entender
-me parece que la estas sobrecomplicando
-pero debes estar pensando algo mas
-una regla es una regla, no es ni un filtro ni un cambio de estado
-yo lo pienso asi...
-una regla es una descripción de qué está permitido o no dentro del juego
-no todas las reglas se pueden traducir a un movimiento
-(ej... no se puede mover una pieza si el movimiento termina fuera del tablero)
-pero sigo pensando
-a todo esto, el objetivo final es generar una abstracción generica para implementar juegos en un programa, no?
-el ejemplo que das imlica que R(S', "no_move_ouside_table") == 0
-es decir si se puede traducir reglas negativas a movimentos
-van al elemento neutro del os movieintos
-mmm
-ok
-reglas positivas se mapean amoviientos, reglas negativas a movimeintos nulos
-no veo problema con eso
-o identidades si las ves como accionesosbre le stado del juego
-pero no veo cómo podría terminar una regla de ese estilo como input del sistema
-o decia por "no todas las reglas se pueden traducir a un movimiento"
-claro, justamente me estás diciendo que no se puede traducir en un movimiento
-no, se puede traducir en el movimento nulo
-o sea "no_move_ouside_table" es el movimiento nulo
-es un movimientopero no cmabia el estaod dle uego
-claro, no es lo miso que "no se traduce a un movimiento"
-por eso mi pensamiento inicial, sin saber nada de game theory es:
-(era)
-El estado es una funcion de los movimientos
-(esperá)
-si, (y del estado anterior)
-si
-S' = F(S, m)
-no me importa si el movimiento es o no valido
-ok
-solo que describe algo mecanico de un universo
-(ejemplo, mover pieza de tablero A a B)
-despues
-las reglas son afirmaciones verdaderas sobre los movimientos, sobre el estado y sobre los jugadores
-ok
-los movimientos validos, son los movimientos que, dado un estado S, cumplen las reglas
-(ahi es donde viene programacion logica, pero seguro que algo asi se puede hacer en python)
-ok, definamos m0 tal que S = F(S, m0)
-si, mover el peon blanco a donde está la reina negra (S es el estado inicial del tablero)
-ese es m0
-mecanicamente es posible hacerlo
-por lo que en la dinamica ya no entran las reglas
-eso o estuava en cuestion. Dado cualquier movimiento m las reglas dan el movimiento valido mv = R(m), mv incluye m0
-todo moviemienot ilegal hace mv = m0
-en ese caso la dinamica queda dad apor
-S' = F(S, R(m))
-es que no se que significa R(m)
-tal como venía describiendo, R(m) es verdadero o falso, nada mas
-esa es la dinamica essential, no trivial, characteristica, pura, minimal, etc... lo llaman de muchas formas
-con lo cual F(S, V) no es nada
-es por la dualidad predicado movieinto
-bueno, pero fijate lo que te digo:
-vos estabas uando Rbool, mientras que yo insisto en R como funcion de moviienntos a movimientos
-S = F(S, m), ese es un sistema dinamico, el que calcula como avanza el estado
-si, eseo simepre fue asi
-y despues está el otro sistema
-dado un m que te da el usuario, si m|R (las reglas evaluadas en m son verdadero), entonces m es un movimiento valido
-si no, volves a pedir el input
-fijate como lo incluyo en o anterior
-llamemos a eso Rbool, ok, para ue quede claro que es un predicado
-m = m if Rbool(S,m) else m0
-eso es mv = R(m)
-ok
-creo que ahi ya no hay mas conflicto
-entoces ahora la dinamica es S' = F(S, R(m))
-si
-solo diria que S= F(S, m0)
-ok, bien, eontces las reglas no se pueden ver como funciones que toman dos estados del juego y devuelven un boolean
-(o sea, el m0 no te lleva al null, si no al mismo estado anterior)
-(depende como lo pienses)
-es decir las reglas NO SON rule: SxS --> {0,1}
-eso es algo mas (un path finding)
-por que no?
-o sea
-porque elinput es m (un cambio dle estado actual) y no un nuevo estado
-ok
-pero R(S, m) en realidad, no?
-(mi error al no haberlo incluido antes)
-S,m | R => V
-Si, R: SxdS --> {0,1}
-donde dS es una varacion al estado actual
-ok
-vuelvo entonces a la pregunta
-que pasa si dS es un cambio que se genera con la sequencia de varias reglas? como sabes si R(S, dS) s verdadero o falso?
-por qué habría de serlo?
-(y me doy cuenta que la distion que hice antes es falaz...es lo mismo)
-que cosa habría de serlo?
-por qué habría de ser una variación de varios pasos
-(ahora entiendo lo que decis de pathfinding)
-podes no permitir eso y listo
-ok, solo permitis cambios "atomicos"
-claro
-si no es una explosión de complejidad, ahi si
-si
-la implementación  puede permitir varios pasos, eso si
-pero enumerados
-si eso es cuaod los movieintos m, se geenran conlas reglas, no hay drama
-aparte porque el estado final puede depender de partes del path que no están implicitas en el movimiento
-si no que son parte de la dinamica
-ejemplo... en las damas
-asi es
-totamente, te sigo si
-si tenes dos caminos para comer
-tenes que indicar explicitamente los pasos
-ok, creo que ese punto es fundamental, Rbool evalue cambios atomicos
-si
-es decir Rbool(S, m) --> F si m no es un cambio estipulado en una regla. Alternativa y equivalentemente, Rbool(S, S') --> F si S' no se obtiene de S al applicar alguna de las reglas
-si ingresas N pasos, los N pasos son validos sii R(S, m[0]) v R(S(m[0], m[1]) v ...
-(pero solo una)
-(me faltó un parentesis)
-deberias usar Rbool
-ok
-si, es decir la sequnecia es valida si conicide con un path en el grafico del juego
-claro, m no es necesariamente un delta de S
-o sea, podría serlo supongo
-ok, en u rato me tengo que ir a tomar el tren, pero te escribo un mail cuando tenog algo en echo en python
-(m no solo como el cambio de posición de una pieza si no tambien qué piezas comiste, quien juega despues, etc)
-ok
-mmm...
-depende d elo que pongas en S
-todo eso que enumeras lo podes poner en S, en ese cao m es simepr eun delta S
-yo no lo pienso asi... pero quizá sea necesario
-es para tener una representacion concisa
-por ejemplo el proximo jugador e sun indice de 1:nuero_de_jugadores
-va a elstado del juego
-pero ahi tenes que mover todas las reglas a las rules, supongo que tiene sentido jaja
-pero la dinamica pasa a ser nada
-ahi no te segui
-simplemente cambiar S segun lo que te da dS
-ok, despues lo hablamos
-## Definition
-__
